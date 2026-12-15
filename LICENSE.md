@@ -36,7 +36,7 @@ If the Owner gives you access to confidential source code, you may use and modif
 
 ## 6. Other licences and statutory rights
 
-This licence does not apply to any work covered by the GNU General Public License, or other materials governed by separate licences, whether or not identified in the release notices. Their own licences govern those materials. See [third-party notices](binary-release/THIRD_PARTY_NOTICES.md).
+This licence does not apply to any work covered by the GNU General Public License, or other materials governed by separate licences, whether or not identified in the release notices. Their own licences govern those materials. 
 
 Nothing in this licence restricts rights that cannot lawfully be excluded by contract. These include, where the statutory conditions are met, rights to make necessary backup copies, to observe, study or test a program, and to decompile it for interoperability under the Copyright, Designs and Patents Act 1988.
 
