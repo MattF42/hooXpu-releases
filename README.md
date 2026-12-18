@@ -27,6 +27,16 @@ Use 64-bit x86 Linux or HiveOS. For GPU mining, NVIDIA driver 580 or newer is re
 
 **Default wallet warning:** Linux launchers pause for 10 seconds if any selected coin uses a supplied test address. Press Ctrl+C to stop and edit `wallets.conf`. Otherwise mining continues and rewards for those coins go to the test addresses. Keep `wallet-check.sh` alongside the launchers.
 
+### Configuration wizard
+
+You can also set up `wallets.conf` and generate a custom launcher interactively with the wizard:
+
+```sh
+./hooXpu --configure
+```
+
+(Or run `./mining-scripts/configure.sh` directly.) The wizard lets you choose your coins, enter wallet addresses and pool URLs, select specific GPUs by CUDA ID, and optionally save GPU power limits, clock locks, offsets, and fan speeds.
+
 ### Quantus (QTC) examples
 
 Set `QTC_WALLET` to your Quantus address, `QTC_URL1` (e.g. `stratum+tcps://quantus.suprnova.cc:7074`), and optional `QTC_URL2`. For dual mining, also set the secondary coin's wallet and pool.
