@@ -66,7 +66,7 @@ Append `--gpu-id=0` to select one GPU, `--no-tui` for plain logs or `--reset-aut
 
 ## HiveOS Flight Sheet
 
-HiveOS uses your Flight Sheet instead of `wallets.conf`. Choose the primary coin and wallet, set **Pool** to **Configure in miner**, then select **Custom → Setup Miner Config**.
+HiveOS uses your Flight Sheet instead of `wallets.conf`. Use the [web configurator](https://hooxpu.foztor.net/#setup) to generate your **Extra config arguments**, or choose the primary coin and wallet, set **Pool** to **Configure in miner**, then select **Custom → Setup Miner Config**.
 
 | Field | Value |
 | --- | --- |
