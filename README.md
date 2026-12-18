@@ -1,60 +1,67 @@
-# hooXpu-releases
+# hooXpu 2.2.1 — Linux and HiveOS
 
+Mine on an NVIDIA GPU, a CPU, or both with one executable. Version 2.2.1 adds **Quantus (QTC)** solo and dual-GPU mining across `sm_70`–`sm_120` (Volta through Blackwell) with a **2.0%** GPU DevFee cap, alongside **FDCX** (`0.75%`), **Nember (EmberPow)** (`0.75%`), **HTN/PEPEPOW** (`2.0%` GPU / `1.5%` CPU), and **MCA/PRL/XEL** (`1.0%`).
 
-# hooXpu
+[Setup guide and downloads](https://hooxpu.foztor.net/) · [Join the hooXpu Discord](https://discord.gg/QSzf35xQb)
 
-hooXpu is a CPU and NVIDIA GPU miner for **HiveOS and 64-bit Linux**. One download supports five coins, including five ways to mine two coins on the same GPU.
+## Choose a coin
 
-**[Download 2.0.1](https://htn.foztor.net/hooXpu-2.0.1.tar.gz)** · [Choose your setup](https://htn.foztor.net/#setup) · [Release notes](https://htn.foztor.net/#notes)
+| Coin | Algorithm | CPU | NVIDIA GPU | Same-GPU partner |
+| --- | --- | --- | --- | --- |
+| QTC · Quantus | Quantus (`QTC1`) | No | Yes (`sm_70`+) | MCA, XEL, Nember or FDCX |
+| HTN · Hoosat | Hoohash v1.1.0 | Yes | Yes | MCA, XEL, Nember or FDCX |
+| PEPEW · PEPEPOW | Hoohash v1.1.0 | Yes | Yes | MCA, XEL, Nember or FDCX |
+| PRL · Pearl | PearlHash | No | Blackwell `sm_120` only (RTX 50 series) | MCA, XEL, Nember or FDCX |
+| MCA · Mercatura | MercaHash V2 | Yes | Yes | QTC, HTN, PEPEW or PRL |
+| XEL · Xelis | XelisHash V3 | Yes | Yes | QTC, HTN, PEPEW or PRL |
+| Nember | EmberPow | No | Yes | QTC, HTN, PEPEW or PRL |
+| FDCX | FDCXHash | No | Yes | QTC, HTN, PEPEW or PRL |
 
-## Supported coins
+Use 64-bit x86 Linux or HiveOS. For GPU mining, NVIDIA driver 580 or newer is recommended. No CUDA Toolkit installation is needed. Keep `hooXpu`, `hooXpu.dat`, `lib/`, `fatbins/` and `mining-scripts/` together from the same release.
 
-| Coin | Algorithm | CPU | NVIDIA GPU | Dual GPU partners |
-|---|---|:---:|:---:|---|
-| Hoosat (HTN) | Hoohash v1.10 | ✓ | ✓ | MCA or XEL |
-| PEPEPOW (PEPEW) | Hoohash v1.10 | ✓ | ✓ | MCA or XEL |
-| Mercatura (MCA) | MercaHash V2 | ✓ | ✓ | HTN, PEPEW or PRL |
-| Xelis (XEL) | XelisV3 | ✓ | ✓ | HTN or PEPEW |
-| Pearl (PRL) | PearlHash | — | Blackwell only | MCA |
+## Linux quick start
 
-**Dual GPU** means two coins on **one card**. Choose HTN, PEPEW or PRL first, then select a compatible partner. Your CPU can also help mine the second coin.
+1. Extract the archive into a new directory and open a terminal there.
+2. Edit `wallets.conf`. Set `WORKER` and replace the wallet for **each coin you mine** with your own public receiving address, without a worker suffix. Keep `hoosat:` and `xel:` prefixes. Set each coin's `URL1`, optional backup `URL2` and `PASS`. Never enter private keys or recovery words.
+3. Run one of the included `./mining-scripts/mine_*.sh` launchers (or `./mining-scripts/mine.sh`). Allow time for initial tuning and, for Nember/FDCX, DAG generation. Look for `ACCEPTED` in the log.
 
-Prefer separate devices? Use **split mining** to mine HTN or PEPEW on the GPU and MCA on the CPU.
+**Default wallet warning:** Linux launchers pause for 10 seconds if any selected coin uses a supplied test address. Press Ctrl+C to stop and edit `wallets.conf`. Otherwise mining continues and rewards for those coins go to the test addresses. Keep `wallet-check.sh` alongside the launchers.
 
-We recommend **NVIDIA driver 580 or newer**. PRL requires an NVIDIA Blackwell GPU (RTX 50 series). XEL requires a Stratum pool.
+### Quantus (QTC) examples
 
-## DevFee
+Set `QTC_WALLET` to your Quantus address, `QTC_URL1` (e.g. `stratum+tcps://quantus.suprnova.cc:7074`), and optional `QTC_URL2`. For dual mining, also set the secondary coin's wallet and pool.
 
-| Coin | CPU | GPU |
-|---|---:|---:|
-| HTN / PEPEW | 1.5% | 2.0% |
-| MCA / XEL | 1.0% | 1.0% |
-| PRL | — | 1.0% |
+| GPU work | Command |
+| --- | --- |
+| QTC only | `./mining-scripts/mine_qtc_gpu.sh` |
+| QTC + MCA | `./mining-scripts/mine_qtc_mca_dual_gpu.sh` |
+| QTC + XEL | `./mining-scripts/mine_qtc_xel_dual_gpu.sh` |
+| QTC + Nember | `./mining-scripts/mine_qtc_ember_dual_gpu.sh` |
+| QTC + FDCX | `./mining-scripts/mine_qtc_fdcx_dual_gpu.sh` |
 
-## HiveOS
+### Other mining modes
 
-Choose **Custom** as the miner and enter `hooXpu` as the miner name. Paste this **pinned version** into **Installation URL**:
+| Example | Command |
+| --- | --- |
+| HTN on CPU and GPU | `./mining-scripts/mine_htn_xpu.sh` |
+| MCA on CPU only | `./mining-scripts/mine_mca_cpu.sh` |
+| XEL on GPU only | `./mining-scripts/mine_xel_gpu.sh` |
+| Nember on GPU only | `./mining-scripts/mine_ember_gpu.sh` |
+| FDCX on GPU only | `./mining-scripts/mine_fdcx_gpu.sh` |
+| HTN on GPU, MCA on CPU | `./mining-scripts/mine_htn_mca_split.sh` |
+| HTN + XEL on GPU, CPU off | `./mining-scripts/mine_htn_xel_dual_gpu.sh` |
+| HTN + MCA on GPU, MCA on CPU | `./mining-scripts/mine_htn_mca_dual_xpu.sh` |
 
-```text
-https://htn.foztor.net/hooXpu-2.0.1.tar.gz
-```
+Append `--gpu-id=0` to select one GPU, `--no-tui` for plain logs or `--reset-autotune` to retune. For example: `./mining-scripts/mine_qtc_gpu.sh --gpu-id=0 --no-tui`.
 
-Your rig stays on 2.0.1 until you change the link. [Choose your coins](https://htn.foztor.net/#setup) to get the matching Flight Sheet settings.
+## HiveOS Flight Sheet
 
-## Linux
+HiveOS uses your Flight Sheet instead of `wallets.conf`. Choose the primary coin and wallet, set **Pool** to **Configure in miner**, then select **Custom → Setup Miner Config**.
 
-1. Download [hooXpu 2.0.1](https://htn.foztor.net/hooXpu-2.0.1.tar.gz) and extract it into a new folder.
-2. Enter your wallet addresses and pools in `wallets.conf`. If needed, copy `wallets.conf.example` to `wallets.conf` first.
-3. Open a terminal in that folder and run the command from the setup guide. For example, `./mine_htn_gpu.sh` mines HTN on the GPU only.
-
-## Support
-
-Email <foztor@foztor.net> with your hooXpu version, hardware, mining mode and any error messages. Remove wallet addresses and passwords from logs before sharing.
-
-## Licensing
-
-See the ISC-licensed [PRL solver](https://github.com/pushsoftnow/blackwell_pearl_miner). The [proprietary license](LICENSE.md) applies only to separate components expressly identified as covered by it. Open-source components retain their own licenses.
-
-Copyright © 2026 [MattF42](https://github.com/MattF42) · <foztor@foztor.net>
-
-https://htn.foztor.net/
+| Field | Value |
+| --- | --- |
+| Miner name | `hooXpu` |
+| Hash algorithm | `quantus` (QTC), `hoohash` (HTN/PEPEW), `pearl` (PRL), `mercahash` (MCA), `xelishashv3` (XEL), `emberpow` (Nember), `fdcx` (FDCX) |
+| Wallet and worker template | `%WAL%.%WORKER_NAME%` |
+| Pool URL | Your pool's address and port (optional backup on line 2) |
+| Pass | `x` (or `c=PEPEW` for PEPEPOW) |
