@@ -1,4 +1,4 @@
-# hooXpu 2.2.3 — Linux and HiveOS
+# hooXpu 2.2.4 — Linux and HiveOS
 
 Mine on an NVIDIA GPU, a CPU, or both with one executable. Version 2.2.3 adds **z0 Network (Z0)** solo and dual-GPU mining with native QUIC (`https://pool.z0.network`, `https://miners.science/z0`) and pairs **Tenrai (TRAI / TenQ)** (introduced in 2.2.2 with Stratum V1 & V2 and Post-Quantum TLS 1.3) as a secondary dual-GPU coin alongside `Z0`, `QTC`, `HTN`, `PEPEW`, and `PRL`:
 - **2.0%** GPU DevFee cap: **HTN / PEPEPOW / QTC** (`1.5%` CPU for HTN/PEPEPOW)
