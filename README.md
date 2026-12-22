@@ -1,28 +1,30 @@
-# hooXpu 2.2.5 — Linux and HiveOS
+# hooXpu 2.3.2 — Linux and HiveOS
 
-Mine on an NVIDIA GPU, a CPU, or both with one executable. Version 2.2.5 adds **Qubiqoin (QBQ / KryptoHash)** GPU mining, a **new web configurator** that builds a ready-to-import HiveOS Flight Sheet JSON, faster **Tenrai (TRAI / TenQ)** mining, and simplified DevFee reporting. It also includes **z0 Network (Z0)** solo and dual-GPU mining with native QUIC (`https://pool.z0.network`, `https://miners.science/z0`) and **Tenrai (TRAI / TenQ)** dual-GPU mining with Stratum V1 & V2 and Post-Quantum TLS 1.3:
+Mine on an NVIDIA GPU, a CPU, or both with one executable. Version 2.3.2 adds **PowMachina (POWM / MachinaHash)** — mining the GPU lane (**MachinaHash-G**, `sm_52`–`sm_121`) and the RandomX v2 CPU lane (**MachinaHash-C**) in one process, or pairing POWM on the same GPU with HTN, PEPEPOW, PRL, QTC or Z0 — alongside **hooXpu Fleet Hub** (`2.3.2`) for remote rig management. It also includes **Qubiqoin (QBQ / KryptoHash)**, **z0 Network (Z0)** solo and dual-GPU mining with native QUIC (`https://pool.z0.network`, `https://miners.science/z0`), and **Tenrai (TRAI / TenQ)** dual-GPU mining with Stratum V1 & V2 and Post-Quantum TLS 1.3:
 - **5.0%** GPU DevFee cap: **QBQ** (the solo bridge charges no additional fee)
 - **2.0%** GPU DevFee cap: **HTN / PEPEPOW** (`1.5%` CPU for HTN/PEPEPOW)
 - **1.0%** GPU DevFee cap: **Z0 / TRAI / MCA / PRL / XEL / QTC** (`1.0%` CPU for MCA/XEL)
 - **0.75%** GPU DevFee cap: **Nember (EmberPow) / FDCX**
+- **0.50%** GPU & CPU DevFee cap: **POWM (PowMachina)**
 
-[Setup guide and downloads](https://hooxpu.foztor.net/) · [Join the hooXpu Discord](https://discord.gg/QSzf35xQb)
+[Setup guide and downloads](https://hooxpu.foztor.net/) · [Fleet Hub guide](https://hooxpu.foztor.net/hub/) · [Join the hooXpu Discord](https://discord.gg/QSzf35xQb)
 
 ## Choose a coin
 
 | Coin | Algorithm | CPU | NVIDIA GPU | Same-GPU partner |
 | --- | --- | --- | --- | --- |
-| Z0 · z0 Network | QPoW (`z0-pool/1` QUIC) | No | Yes (`sm_70`+) | MCA, XEL, Nember, FDCX, TRAI or QBQ |
-| QTC · Quantus | Quantus (`QTC1`) | No | Yes (`sm_70`+) | MCA, XEL, Nember, FDCX, TRAI or QBQ |
-| HTN · Hoosat | Hoohash v1.1.0 | Yes | Yes | MCA, XEL, Nember, FDCX, TRAI or QBQ |
-| PEPEW · PEPEPOW | Hoohash v1.1.0 | Yes | Yes | MCA, XEL, Nember, FDCX, TRAI or QBQ |
-| PRL · Pearl | PearlHash | No | Blackwell `sm_120` only (RTX 50 series) | MCA, XEL, Nember, FDCX, TRAI or QBQ |
+| Z0 · z0 Network | QPoW (`z0-pool/1` QUIC) | No | Yes (`sm_70`+) | MCA, XEL, Nember, FDCX, TRAI, QBQ or POWM |
+| QTC · Quantus | Quantus (`QTC1`) | No | Yes (`sm_70`+) | MCA, XEL, Nember, FDCX, TRAI, QBQ or POWM |
+| HTN · Hoosat | Hoohash v1.1.0 | Yes | Yes | MCA, XEL, Nember, FDCX, TRAI, QBQ or POWM |
+| PEPEW · PEPEPOW | Hoohash v1.1.0 | Yes | Yes | MCA, XEL, Nember, FDCX, TRAI, QBQ or POWM |
+| PRL · Pearl | PearlHash | No | Blackwell `sm_120` only (RTX 50 series) | MCA, XEL, Nember, FDCX, TRAI, QBQ or POWM |
 | TRAI · Tenrai | TenQ (2 GiB DAG) | No | Yes (`sm_52`–`sm_121`) | Z0, QTC, HTN, PEPEW or PRL |
 | MCA · Mercatura | MercaHash V2 | Yes | Yes | Z0, QTC, HTN, PEPEW or PRL |
 | XEL · Xelis | XelisHash V3 | Yes | Yes | Z0, QTC, HTN, PEPEW or PRL |
 | Nember | EmberPow | No | Yes | Z0, QTC, HTN, PEPEW or PRL |
 | FDCX | FDCXHash | No | Yes | Z0, QTC, HTN, PEPEW or PRL |
 | QBQ · Qubiqoin | KryptoHash | No | Yes | HTN, PEPEW, PRL, QTC or Z0 |
+| POWM · PowMachina | MachinaHash-G / RandomX v2 | Yes | Yes (`sm_52`–`sm_121`) | HTN, PEPEW, PRL, QTC or Z0 |
 
 Use 64-bit x86 Linux or HiveOS. For GPU mining, NVIDIA driver 580 or newer is recommended. No CUDA Toolkit installation is needed. Keep `hooXpu`, `hooXpu.dat`, `lib/`, `fatbins/` and `mining-scripts/` together from the same release. QBQ requires CPU mining off.
 
@@ -47,6 +49,18 @@ You can also set up `wallets.conf` and generate a custom launcher interactively 
 ### DevFee reporting
 
 By default, logs and the TUI show only your own shares and stats; DevFee share events and per-share counts are hidden while DevFee mining and the DevFee % display continue normally. Add `--devfee-detail` to restore the detailed DevFee share logs and counters.
+
+### PowMachina (POWM) examples
+
+For **POWM**, set `POWM_WALLET` to your `powm1...` address and `POWM_URL1` to `stratum+tcp://powm.suprnova.cc:7712` (with `POWM_CPU_URL1="stratum+tcp://powm.suprnova.cc:7711"` for the RandomX v2 CPU lane). Mining both lanes in one process is recommended. POWM DevFee is **0.50%** on GPU and **0.50%** on CPU.
+
+| Work | Command |
+| --- | --- |
+| POWM GPU + CPU (one process) | `./mining-scripts/mine_powm_cpu_powm.sh` |
+| POWM GPU only | `./mining-scripts/mine_powm_gpu.sh` |
+| POWM CPU only | `./mining-scripts/mine_powm_cpu.sh` |
+| HTN + POWM GPU + POWM CPU | `./mining-scripts/mine_htn_powm_dual_cpu_powm.sh` |
+| HTN + POWM GPU | `./mining-scripts/mine_htn_powm_dual_gpu.sh` |
 
 ### Qubiqoin (QBQ) examples
 
