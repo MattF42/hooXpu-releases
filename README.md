@@ -7,7 +7,7 @@ Mine on an NVIDIA GPU, a CPU, or both with one executable. Version 2.3.9 adds **
 - **0.75%** GPU DevFee cap: **Nember (EmberPow) / FDCX**
 - **0.50%** GPU & CPU DevFee cap: **POWM (PowMachina)**
 
-[Setup guide and downloads](https://hooxpu.foztor.net/) · [Fleet Hub guide](https://hooxpu.foztor.net/hub/) · [Join the hooXpu Discord](https://discord.gg/QSzf35xQb)
+[Setup guide and downloads](https://hooxpu.foztor.net/) · [USB & PXE boot guide](BOOT.md) · [Fleet Hub guide](https://hooxpu.foztor.net/hub/) · [Join the hooXpu Discord](https://discord.gg/QSzf35xQb)
 
 ## Choose a coin
 
