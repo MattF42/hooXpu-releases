@@ -1,9 +1,9 @@
-# hooXpu 2.3.2 — Linux and HiveOS
+# hooXpu 2.3.9 — Linux and HiveOS
 
-Mine on an NVIDIA GPU, a CPU, or both with one executable. Version 2.3.2 adds **PowMachina (POWM / MachinaHash)** — mining the GPU lane (**MachinaHash-G**, `sm_52`–`sm_121`) and the RandomX v2 CPU lane (**MachinaHash-C**) in one process, or pairing POWM on the same GPU with HTN, PEPEPOW, PRL, QTC or Z0 — alongside **hooXpu Fleet Hub** (`2.3.2`) for remote rig management. It also includes **Qubiqoin (QBQ / KryptoHash)**, **z0 Network (Z0)** solo and dual-GPU mining with native QUIC (`https://pool.z0.network`, `https://miners.science/z0`), and **Tenrai (TRAI / TenQ)** dual-GPU mining with Stratum V1 & V2 and Post-Quantum TLS 1.3:
+Mine on an NVIDIA GPU, a CPU, or both with one executable. Version 2.3.9 adds **Shbeeb Coin (SHBC / ShbeebHash)** mining on NVIDIA Volta through Blackwell GPUs and a **0.25% XEL DevFee** for real solo mining on **xelDash**, alongside **hooXpu Fleet Hub** for remote rig management. It also includes **PowMachina (POWM / MachinaHash)** — mining the GPU lane (**MachinaHash-G**, `sm_52`–`sm_121`) and the RandomX v2 CPU lane (**MachinaHash-C**) in one process, or pairing POWM on the same GPU with HTN, PEPEPOW, PRL, QTC or Z0 — plus **Qubiqoin (QBQ / KryptoHash)**, **z0 Network (Z0)** solo and dual-GPU mining with native QUIC (`https://pool.z0.network`, `https://miners.science/z0`), and **Tenrai (TRAI / TenQ)** dual-GPU mining with Stratum V1 & V2 and Post-Quantum TLS 1.3:
 - **5.0%** GPU DevFee cap: **QBQ** (the solo bridge charges no additional fee)
 - **2.0%** GPU DevFee cap: **HTN / PEPEPOW** (`1.5%` CPU for HTN/PEPEPOW)
-- **1.0%** GPU DevFee cap: **Z0 / TRAI / MCA / PRL / XEL / QTC** (`1.0%` CPU for MCA/XEL)
+- **1.0%** GPU DevFee cap: **Z0 / TRAI / MCA / PRL / XEL / QTC / SHBC** (`1.0%` CPU for MCA/XEL; **0.25%** XEL on xelDash real solo)
 - **0.75%** GPU DevFee cap: **Nember (EmberPow) / FDCX**
 - **0.50%** GPU & CPU DevFee cap: **POWM (PowMachina)**
 
@@ -25,13 +25,14 @@ Mine on an NVIDIA GPU, a CPU, or both with one executable. Version 2.3.2 adds **
 | FDCX | FDCXHash | No | Yes | Z0, QTC, HTN, PEPEW or PRL |
 | QBQ · Qubiqoin | KryptoHash | No | Yes | HTN, PEPEW, PRL, QTC or Z0 |
 | POWM · PowMachina | MachinaHash-G / RandomX v2 | Yes | Yes (`sm_52`–`sm_121`) | HTN, PEPEW, PRL, QTC or Z0 |
+| SHBC · Shbeeb Coin | ShbeebHash | No | Yes (Volta–Blackwell) | — |
 
 Use 64-bit x86 Linux or HiveOS. For GPU mining, NVIDIA driver 580 or newer is recommended. No CUDA Toolkit installation is needed. Keep `hooXpu`, `hooXpu.dat`, `lib/`, `fatbins/` and `mining-scripts/` together from the same release. QBQ requires CPU mining off.
 
 ## Linux quick start
 
 1. Extract the archive into a new directory and open a terminal there.
-2. Edit `wallets.conf`. Set `WORKER` and replace the wallet for **each coin you mine** with your own public receiving address, without a worker suffix. Keep prefixes such as `hoosat:`, `xel:` and `qbq1`. Set each coin's `URL1`, optional backup `URL2` and `PASS`. Never enter private keys or recovery words.
+2. Edit `wallets.conf`. Set `WORKER` and replace the wallet for **each coin you mine** with your own public receiving address, without a worker suffix. Keep prefixes such as `hoosat:`, `xel:`, `qbq1` and `shb1`. Set each coin's `URL1`, optional backup `URL2` and `PASS`. Never enter private keys or recovery words.
 3. Run one of the included `./mining-scripts/mine_*.sh` launchers (or `./mining-scripts/mine.sh`). Allow time for initial tuning and, for Tenrai/Nember/FDCX, DAG generation. Look for `ACCEPTED` in the log.
 
 **Default wallet warning:** Linux launchers pause for 10 seconds if any selected coin uses a supplied test address. Press Ctrl+C to stop and edit `wallets.conf`. Otherwise mining continues and rewards for those coins go to the test addresses. Keep `wallet-check.sh` alongside the launchers.
@@ -49,6 +50,14 @@ You can also set up `wallets.conf` and generate a custom launcher interactively 
 ### DevFee reporting
 
 By default, logs and the TUI show only your own shares and stats; DevFee share events and per-share counts are hidden while DevFee mining and the DevFee % display continue normally. Add `--devfee-detail` to restore the detailed DevFee share logs and counters.
+
+### xelDash partnership
+
+Mining XEL solo to [xelDash](https://github.com/pitanu/xelDash) with hooXpu 2.3.9+ reduces XEL DevFee from **1.0%** to **0.25%** when real solo work and xelDash's `xeldash.info` label are detected. Normal pools remain at 1.0%.
+
+### Shbeeb Coin (SHBC) example
+
+For **SHBC**, set `SHBEEB_WALLET` to your `shb1...` address and `SHBEEB_URL1` to `stratum+tcp://stratum.miners.science:6348` (optional backup: `SHBEEB_URL2="stratum+tcp://pool.shbeebpool.com:3340"`). Run `./mining-scripts/mine_shbeeb_gpu.sh`. GPU only (NVIDIA Volta–Blackwell); DevFee **1.0%**.
 
 ### PowMachina (POWM) examples
 
@@ -130,7 +139,7 @@ You can also set it up manually: choose the primary coin and wallet, set **Pool*
 | Field | Value |
 | --- | --- |
 | Miner name | `hooXpu` |
-| Hash algorithm | `qpow` (Z0), `quantus` (QTC), `tenq` (TRAI), `hoohash` (HTN/PEPEW), `pearlhash` (PRL), `mercahash2` (MCA), `xelisv3` (XEL), `emberpow` (Nember), `fdcxhash` (FDCX), `qubiqoin` (QBQ) |
+| Hash algorithm | `qpow` (Z0), `quantus` (QTC), `tenq` (TRAI), `hoohash` (HTN/PEPEW), `pearlhash` (PRL), `mercahash2` (MCA), `xelisv3` (XEL), `emberpow` (Nember), `fdcxhash` (FDCX), `qubiqoin` (QBQ), `shbeebhash` (SHBC) |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` |
 | Pool URL | Your pool's address and port (or `https://pool.z0.network` / `https://miners.science/z0` for Z0; `stratum+tcp://qbc.foztor.net:5559/` or your bridge for QBQ) |
 | Pass | `x` (or `c=PEPEW` for PEPEPOW) |
